@@ -1931,13 +1931,33 @@ details.glass-card > div.text-muted strong {
 }
 
 @media (max-width: 768px) {
+  /* 鎖定手機版 App-Shell：頂部與底部絕對固定，僅中間 .page-scroll 可上下捲動（防 iOS/Android 整頁回彈） */
+  html, body {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+  body {
+    position: fixed !important;
+    inset: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+
   .container {
     padding: 0 14px !important;
   }
 
-  /* 導覽列更輕巧，避免 Logo 與漢堡按鈕擠壓 */
+  /* 導覽列固定頂部（含 iPhone 瀏海安全區），避免 Logo 與漢堡按鈕擠壓 */
   .navbar {
-    height: 58px !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    z-index: 1000 !important;
+    height: calc(58px + env(safe-area-inset-top, 0px)) !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
   }
   .nav-container {
     gap: 8px !important;
@@ -1966,10 +1986,10 @@ details.glass-card > div.text-muted strong {
   /* 手機版側滑選單：提高層級、展開子選單以便手指直接點擊 */
   .nav-links {
     position: fixed !important;
-    top: 58px !important;
+    top: calc(58px + env(safe-area-inset-top, 0px)) !important;
     right: -100%;
     width: min(280px, 84vw) !important;
-    height: calc(100dvh - 58px) !important;
+    height: calc(100dvh - 58px - env(safe-area-inset-top, 0px)) !important;
     background: var(--surface) !important;
     border-left: 1px solid var(--line);
     box-shadow: -8px 0 28px rgba(14, 26, 47, 0.18);
@@ -2033,14 +2053,19 @@ details.glass-card > div.text-muted strong {
     padding-bottom: 24px !important;
   }
 
-  /* 中間捲動區預留底部空間，避免內容被右下角 LINE 按鈕遮擋 */
+  /* 中間區域：全站唯一可上下捲動的區塊 */
   .page-scroll {
-    padding-bottom: 10px;
-    -webkit-overflow-scrolling: touch;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    padding-bottom: 0 !important;
   }
   .page-scroll > .section:last-child,
   .page-scroll > main.section:last-child {
-    padding-bottom: 68px !important;
+    padding-bottom: 20px !important;
   }
 
   /* 解決 about.html 等頁面的 grid-2 minmax(360px) 橫向溢出 */
@@ -2174,9 +2199,13 @@ details.glass-card > div.text-muted strong {
     line-height: 1.7 !important;
   }
 
-  /* 頁尾：固定在底部但壓縮為精巧不佔空間的雙行資訊列 */
+  /* 頁尾：固定在畫面最底部（含 iPhone 底部安全區），精巧雙行不佔空間 */
   .footer {
-    padding: 8px 0 !important;
+    position: relative !important;
+    flex: 0 0 auto !important;
+    z-index: 1000 !important;
+    margin-top: 0 !important;
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .footer .container {
     flex-direction: column !important;
@@ -2301,10 +2330,10 @@ details.glass-card > div.text-muted strong {
     right: 18px !important;
   }
 
-  /* LINE 浮動按鈕：精巧不遮擋頁尾文字 */
+  /* LINE 浮動按鈕：精巧不遮擋頁尾文字（配合底部安全區） */
   #line-chat-widget {
     right: 12px !important;
-    bottom: 10px !important;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .line-fab {
     width: 120px !important;
