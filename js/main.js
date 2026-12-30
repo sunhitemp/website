@@ -7,6 +7,28 @@ window.SUNRISE_LINE_CONFIG = Object.assign({
   fallbackEmail: 'sunrise7797@yahoo.com.tw'
 }, window.SUNRISE_LINE_CONFIG || {});
 
+// iPhone / iOS Safari 實際可視高度同步（避開底部網址列與 LINE 內建瀏覽器工具列遮住固定頁尾）
+(function syncMobileViewportHeight() {
+  const apply = () => {
+    const vv = window.visualViewport;
+    const h = vv ? vv.height : window.innerHeight;
+    if (h && h > 100) {
+      document.documentElement.style.setProperty('--app-h', `${Math.round(h)}px`);
+      const offsetBottom = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
+      document.documentElement.style.setProperty('--kb-offset', `${Math.round(offsetBottom)}px`);
+    }
+  };
+  apply();
+  window.addEventListener('resize', apply, { passive: true });
+  window.addEventListener('orientationchange', () => setTimeout(apply, 150), { passive: true });
+  window.addEventListener('pageshow', apply, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', apply, { passive: true });
+    window.visualViewport.addEventListener('scroll', apply, { passive: true });
+  }
+  document.addEventListener('DOMContentLoaded', apply);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Scroll container shadow effect
   const navbar = document.querySelector('.navbar');

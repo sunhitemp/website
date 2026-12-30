@@ -1931,7 +1931,8 @@ details.glass-card > div.text-muted strong {
 }
 
 @media (max-width: 768px) {
-  /* 鎖定手機版 App-Shell：頂部與底部絕對固定，僅中間 .page-scroll 可上下捲動（防 iOS/Android 整頁回彈） */
+  /* 鎖定手機版 App-Shell：改用 --app-h（visualViewport.height）對齊 iPhone Safari/LINE 實際可視區域，
+     避免 100vh/100dvh 把底部頁尾與 LINE 按鈕推到瀏覽器工具列下方看不到 */
   html, body {
     width: 100% !important;
     height: 100% !important;
@@ -1940,11 +1941,14 @@ details.glass-card > div.text-muted strong {
   }
   body {
     position: fixed !important;
-    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    height: 100vh !important;
-    height: 100dvh !important;
+    height: var(--app-h, 100%) !important;
+    max-height: var(--app-h, 100%) !important;
   }
 
   .container {
@@ -1989,7 +1993,7 @@ details.glass-card > div.text-muted strong {
     top: calc(58px + env(safe-area-inset-top, 0px)) !important;
     right: -100%;
     width: min(280px, 84vw) !important;
-    height: calc(100dvh - 58px - env(safe-area-inset-top, 0px)) !important;
+    height: calc(var(--app-h, 100%) - 58px - env(safe-area-inset-top, 0px)) !important;
     background: var(--surface) !important;
     border-left: 1px solid var(--line);
     box-shadow: -8px 0 28px rgba(14, 26, 47, 0.18);
@@ -2330,10 +2334,10 @@ details.glass-card > div.text-muted strong {
     right: 18px !important;
   }
 
-  /* LINE 浮動按鈕：精巧不遮擋頁尾文字（配合底部安全區） */
+  /* LINE 浮動按鈕：精巧不遮擋頁尾文字（配合 iPhone 實際可視高度與安全區） */
   #line-chat-widget {
     right: 12px !important;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(10px + var(--kb-offset, 0px) + env(safe-area-inset-bottom, 0px)) !important;
   }
   .line-fab {
     width: 120px !important;
@@ -2350,13 +2354,13 @@ details.glass-card > div.text-muted strong {
     font-size: 17px !important;
   }
 
-  /* LINE 展開視窗：自適應手機螢幕高度並防止輸入框 iOS 自動縮放 */
+  /* LINE 展開視窗：自適應 iPhone 實際可視高度與鍵盤彈起高度，並防止輸入框 iOS 自動縮放 */
   .line-popup {
     left: 10px !important;
     right: 10px !important;
-    bottom: 10px !important;
+    bottom: calc(10px + var(--kb-offset, 0px) + env(safe-area-inset-bottom, 0px)) !important;
     width: auto !important;
-    height: min(560px, calc(100dvh - 72px)) !important;
+    height: min(560px, calc(var(--app-h, 100%) - 72px)) !important;
     border-radius: 16px !important;
   }
   .line-popup-body {
