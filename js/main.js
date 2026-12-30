@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="line-header-left">
             <div class="line-avatar-wrap">
               <img src="images/hq/brand/line-avatar.jpg" alt="SUNRISE" class="line-avatar" />
-              <span class="line-online-dot" id="line-online-dot" aria-hidden="true"></span>
+              <span class="line-online-dot is-offline" id="line-online-dot" aria-hidden="true"></span>
             </div>
             <div class="line-header-text">
               <div class="line-header-title" id="line-header-title">聯絡我們</div>

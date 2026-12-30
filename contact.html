@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var STORAGE_KEY = 'sunrise_line_chat_v1';
     var cfg = window.SUNRISE_LINE_CONFIG || {};
     var apiBase = String(cfg.apiBase || 'https://chat.sunhitemp.com').replace(/\/+$/, '');
-    var endpoint = cfg.apiEndpoint || (apiBase + '/api/chat/inquiry');
+    var endpoint = apiBase + '/api/contact/form';
     var fallbackEmail = cfg.fallbackEmail || 'sunrise7797@yahoo.com.tw';
     var submitBtn = document.getElementById('contact-submit-btn') || form.querySelector('button[type="submit"]');
     var statusBox = document.getElementById('contact-form-status');
@@ -304,25 +304,13 @@ document.addEventListener('DOMContentLoaded', function() {
             var data = await res.json().catch(function() { return {}; });
             if (!res.ok || !data.ok) throw new Error(data.error || 'API error');
 
-            current.visitorId = data.visitorId || current.visitorId || '';
             current.name = name;
             current.phone = phone;
             current.email = email;
             saveState(current);
 
             if (msgEl) msgEl.value = '';
-            showStatus('ok', '✅ 已成功送出詢問！我們已通知客服專員，您可直接透過右下角 <strong>LINE</strong> 視窗即時對話。');
-            window.dispatchEvent(new CustomEvent('sunrise:chat-sync', {
-                detail: {
-                    visitorId: current.visitorId,
-                    name: name,
-                    email: email,
-                    phone: phone,
-                    visitor: data.visitor || null,
-                    messages: Array.isArray(data.messages) ? data.messages : [],
-                    openPanel: true
-                }
-            }));
+            showStatus('ok', '✅ 已成功送出詢問表單！我們已將您的需求送達，專人將於收到後盡快與您聯繫。');
         } catch (err) {
             var subject = encodeURIComponent('陽昇電熱官網詢問 - ' + name);
             var body = encodeURIComponent('姓名/公司：' + name + '\n聯絡電話：' + phone + '\n電子郵件：' + email + '\n\n詢問內容：\n' + msg);
