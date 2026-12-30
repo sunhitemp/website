@@ -1,0 +1,91 @@
+舊站（Wix）SEO 設定規格 — 陽昇電熱有限公司
+2026-12-31 由 Wix 後台只讀整理，未改任何設定。用途：請 AI 依此實裝到新站（GitHub Pages，https://sunhitemp.com/）。
+舊站免費網址：https://kilnsunrise.wixsite.com/sunrisekiln（開啟會轉址到 sunhitemp.com，舊版首頁無法再經此瀏覽）
+可直接瀏覽的舊站副本：https://kilnsunrise.wixsite.com/website-1 、https://kilnsunrise.wixsite.com/hisunrise 、https://kilnsunrise.wixsite.com/furnace
+正式網域：https://www.sunhitemp.com/（現已切到 GitHub Pages，www 轉根網域）
+favicon（網址列小圖）
+原圖：logo_edited.png，PNG，149×163px，約 7–8KB，藍底白色葉形/SUNRISE 圖騰
+位置：Wix 媒體庫「網站檔案 > icon」資料夾；網站設定「我的最愛圖示」使用此圖
+同圖亦為一般社交圖片／預設 og:image（藍底 SUNRISE logo）
+實裝：新站 <link rel="icon"> 指向此圖（建議另產 32×32、16×16、180×180 apple-touch-icon）
+全站 SEO 邏輯
+網站名稱：陽昇電熱有限公司 高溫爐 電窯 工廠直營
+SEO 品牌名稱：陽昇高溫爐業有限公司
+商家地點：Taiwan／桃園市八德區力行街50巷15弄7號
+Facebook 使用者名稱：sunhitemp
+標題預設格式：[頁面名稱] | [網站名稱]（多數頁面另有逐頁自訂 title，見下）
+meta description 全站預設：空，逐頁自訂
+canonical 預設：[網站網域][頁面網址]，未自訂
+URL 階層顯示：已勾選
+SEO 設定清單關鍵字（5 組）：高溫爐；電窯 的價格；電窯；工業爐；高溫爐 500~1100度
+首頁焦點關鍵字：高溫爐
+社群 / og 預設
+og:title = [標題標籤]、og:description = [中繼描述]、og:image = [一般社交圖片]
+X 卡片：summary_large_image，x:title=[og:title]、x:description=[og:description]、x:image=[og:image]
+逐頁 og:title / og:description 即該頁 title / meta description（首頁已實查一致），og:image 為一般社交圖片
+索引 / robots
+全站「讓搜尋引擎索引您的網站」：開啟
+主頁面預設可編製索引：是
+進階機器人中繼標籤（noindex / nofollow / nosnippet / noarchive / noimageindex / max-snippet / max-image-preview / max-video-preview）：全部未勾選
+額外中繼標記：無自訂
+後台未見自訂 robots.txt 編輯項目（Wix 自動產生 sitemap；SEO 設定僅適用原始語言，其他語言含 hreflang 與 x-default，不能單獨自訂）
+實裝：新站需自建 robots.txt 與 sitemap.xml
+串接狀態
+Google Search Console：已連結（首頁已編入索引、允許索引）
+Google 標籤：已連結
+Google 代碼管理工具（GTM）：已連結
+Meta 像素 / TikTok Pixel / Yandex Metrica / Microsoft 廣告 / Pinterest 標籤 / Snapchat 像素：皆未連結
+自訂程式碼片段：無
+實裝注意：GA/GTM 代碼需從原帳戶取得後埋入新站；Search Console 需確認新站驗證（網域層級驗證可沿用）
+結構化資料
+主頁面類型預設：無自訂標記
+首頁進階設定有「網站名稱」與「當地商家」兩項結構化資料（Wix 自動產生）
+實裝：新站首頁加 WebSite + LocalBusiness JSON-LD（名稱、地址如上）
+多語言
+有 /en/ 英文版頁面（如 /en/小型電窯、/en/問題、/en/電窯介紹、/en/陶藝設備），含 hreflang 與 x-default
+逐頁設定（17 頁，全部可編製索引=是）
+格式：頁面名 slug｜焦點關鍵字｜title｜meta description
+首頁 /｜高溫爐｜陽昇電熱有限公司 | 高溫爐 | 工業爐 | 玻璃熔合爐 | 陶藝電窯 | 小型爐 | 桃園市| 實驗窯爐 | 電窯|陽昇高溫爐業有限公司｜SUNRISE陽昇高溫爐業有限公司 提供專業高溫爐,陶藝電窯,玻璃熔合爐,小型爐,瓦斯窯,工業用爐,實驗窯爐 之專業公司
+關於陽昇 /陽昇電熱｜高溫爐｜陽昇電熱有限公司 | 公司簡介｜陽昇電熱 提供專業高溫爐 電窯,陶藝設備,玻璃熔合爐,小型爐,高溫爐,瓦斯窯,工業用爐 之專業公司
+產品介紹 /電窯介紹｜電窯｜陽昇電熱有限公司 | 營業項目 產品介紹｜同第 2 頁 description
+產品介紹(規格) /high-cans｜（無）｜產品介紹(規格) | 陽昇電熱有限公司 高溫爐 電窯 工廠直營｜同第 2 頁 description
+工業高溫爐 /高溫爐｜（無）｜工業高溫爐 - 陽昇電熱有限公司 | 高溫爐 | 工業爐｜高溫爐又稱灰化爐，腔內陶瓷板及高溫耐火磚，可阻絕爐內高溫。陽昇高溫爐業有限公司提供的高溫爐生產SUNRISE品牌所，可依照各單位機構提供不同選擇，歡迎瀏覽了解！
+工業爐2 /工業高溫爐2｜高溫爐｜陽昇電熱有限公司 | 高溫爐 | 工業爐｜同第 5 頁 description
+工業爐3 /工業高溫爐3｜高溫爐｜陽昇電熱有限公司 | 高溫爐 | 工業爐｜同第 5 頁 description
+陶藝電窯 /電窯｜電窯｜陶藝電窯 - 陽昇電熱有限公司 | 小型爐 | 電窯｜陽昇高溫爐業有限公司 提供專業高溫爐,陶藝電窯,玻璃熔合爐,小型爐,瓦斯窯,工業用爐,實驗窯爐 之專業公司
+S-1小型爐 /小型電窯｜小型電窯｜陽昇電熱有限公司 | S-1小型爐｜陽昇小型爐業有限公司 提供專業高溫爐,陶藝電窯,玻璃熔合爐,小型爐,瓦斯窯,工業用爐,實驗窯爐 之專業公司
+玻璃熔合爐 /玻璃熔合爐｜高溫爐｜玻璃熔合爐 - 陽昇電熱有限公司｜同第 2 頁 description
+玻璃熔合爐2 /玻璃熔合高溫爐｜玻璃熔合爐｜陽昇電熱有限公司 | 玻璃熔合爐｜同第 2 頁 description
+瓦斯窯 /gas｜瓦斯窯｜瓦斯窯 | 陽昇電熱有限公司 高溫爐 電窯 工廠直營（此頁 title 為預設格式、未自訂）｜同第 2 頁 description
+陶藝設備 /陶藝設備｜電窯｜陶藝設備 - 陽昇電熱有限公司｜同第 2 頁 description
+陶藝設備2 /陶藝專用設備｜電窯｜電窯 | 陽昇電熱有限公司 | 陶藝設備｜同第 8 頁 description
+退火爐 /退火爐｜高溫爐｜退火爐 - 陽昇電熱有限公司 | 高溫爐 | 工業爐｜退火爐又稱灰化爐，腔內陶瓷板及高溫耐火磚，可阻絕爐內高溫。全世界最具規模與最佳銷售實績的退火爐的專業製造廠
+常見問答 /問題｜電窯｜陽昇電熱有限公司 | 常見問答｜同第 2 頁 description
+聯絡我們 /電話｜電窯｜陽昇電熱有限公司 | 聯絡我們｜同第 2 頁 description
+設計邏輯歸納
+title 以「公司名 | 產品關鍵字」或「產品關鍵字 - 公司名 | 分類關鍵字」堆疊核心詞（高溫爐/工業爐/電窯/玻璃熔合爐/小型爐/地名）
+description 多頁共用同一句公司業務列舉句，僅高溫爐系與退火爐頁改寫為產品說明句
+slug 多為中文關鍵字（/高溫爐、/電窯、/電話、/問題），少數英文（/gas、/high-cans）
+焦點關鍵字集中在高溫爐/電窯兩詞
+301 轉址（網址重新導向管理員，共 17 條）
+邏輯：將舊 slug／頁面名 slug 301 到現行關鍵字 slug。實裝於新站時，GitHub Pages 無伺服器端 301，需以轉址頁（meta refresh + canonical）或 Cloudflare Redirect Rules 實現，建議用 Cloudflare。
+/sunrise → /
+/小型爐 → /小型電窯
+/電窯爐 → /電窯
+/陶藝電窯 → /電窯
+/工業爐 → /高溫爐
+/陶藝設備2 → /陶藝設備
+/玻璃熔合爐2 → /玻璃熔合爐
+/常見問答 → /問題
+/產品介紹規格 → /high-cans
+/工業爐2 → /工業高溫爐2
+/產品介紹 → /電窯介紹
+/工業爐3 → /工業高溫爐3
+/玻璃熔合爐-1 → /玻璃熔合爐
+/blank-1 → /退火爐
+/關於陽昇 → /陽昇電熱
+/聯絡我們 → /電話
+/陶藝設備-1 → /陶藝設備
+來源與限制
+來源：Wix SEO 設定、網站設定、轉址管理員頁面（2026-12-31 後台原文記錄）
+未逐頁開啟每頁進階面板核對 og/結構化資料，係依全站預設與首頁實查推定逐頁相同

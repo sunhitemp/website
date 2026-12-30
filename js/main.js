@@ -138,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return `${h}:${m} ${ampm}`;
     };
 
+    const avatarSrc = `${window.SUNRISE_ASSET_BASE || ''}images/hq/brand/line-avatar.jpg`;
     const widget = document.createElement('div');
     widget.id = 'line-chat-widget';
     widget.innerHTML = `
@@ -145,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="line-popup-header">
           <div class="line-header-left">
             <div class="line-avatar-wrap">
-              <img src="images/hq/brand/line-avatar.jpg" alt="SUNRISE" class="line-avatar" />
+              <img src="${avatarSrc}" alt="SUNRISE" class="line-avatar" />
               <span class="line-online-dot is-offline" id="line-online-dot" aria-hidden="true"></span>
             </div>
             <div class="line-header-text">
