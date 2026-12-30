@@ -616,12 +616,28 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) {}
     };
 
+    const showWaitingNoticeIfNeeded = (visitorObj) => {
+      const hasAdmin = Boolean((visitorObj && visitorObj.assignedAdminName) || state.assignedAdminName);
+      const status = visitorObj && visitorObj.status;
+      if (hasAdmin && status !== 'closed') return;
+      if (status === 'active') return;
+      const noticeText = '正在等待服務人員回覆\n如您無法等待\n客服人員會在24小時內聯絡您\n也歡迎致電本公司電話03-3624-888';
+      setTimeout(() => {
+        appendMessage({
+          id: `wait-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          role: 'system',
+          content: noticeText
+        });
+      }, 220);
+    };
+
     const sendChatMessage = async (text) => {
       const clean = String(text || '').trim();
       if (!clean || !state.visitorId) return;
       if (wsConnected && ws && ws.readyState === WebSocket.OPEN) {
         try {
           ws.send(JSON.stringify({ type: 'send', text: clean, page: window.location.href }));
+          showWaitingNoticeIfNeeded();
           return;
         } catch (e) {}
       }
@@ -641,6 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (res.ok && data.ok) {
           if (data.message) appendMessage(data.message);
           if (data.visitor) handleIncomingVisitor(data.visitor);
+          showWaitingNoticeIfNeeded(data.visitor);
         }
       } catch (e) {
         appendMessage({
@@ -846,6 +863,7 @@ document.addEventListener('DOMContentLoaded', () => {
             appendMessage({ id: Date.now(), role: 'customer', imageUrl: data.imageUrl || data.url, content: '[圖片]' });
           }
           if (data.visitor) handleIncomingVisitor(data.visitor);
+          showWaitingNoticeIfNeeded(data.visitor);
         } else if (res.status === 404 || res.status === 405 || res.status === 501) {
           appendMessage({
             id: Date.now(),
