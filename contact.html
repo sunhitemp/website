@@ -61,10 +61,12 @@
         }
         
         .contact-form {
+            position: relative;
             background: var(--bg-card);
             padding: 3rem;
             border-radius: 8px;
             border: 1px solid var(--border-glass);
+            overflow: hidden;
         }
         
         .form-group {
@@ -106,6 +108,139 @@
             overflow: hidden;
             border: 1px solid var(--border-glass);
             margin-top: 3rem;
+        }
+
+        /* 詢問送出成功覆蓋層（顯示在表單區域中央） */
+        .inquiry-overlay {
+            position: absolute;
+            inset: 0;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 26px;
+            z-index: 10;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .inquiry-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .inquiry-modal-card {
+            width: 100%;
+            max-width: 390px;
+            text-align: center;
+            color: #0f172a;
+            transform: translateY(10px);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .inquiry-overlay.open .inquiry-modal-card {
+            transform: translateY(0);
+        }
+        .inquiry-check-circle {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+        }
+        .inquiry-check-circle svg {
+            width: 34px;
+            height: 34px;
+            stroke: #ffffff;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .inquiry-modal-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #073b66;
+            margin: 0 0 8px;
+            letter-spacing: 0.02em;
+        }
+        .inquiry-modal-desc {
+            font-size: 0.94rem;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0 0 18px;
+        }
+        .inquiry-summary {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 14px;
+            text-align: left;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+        }
+        .inquiry-summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .inquiry-summary-row:last-child {
+            border-bottom: none;
+        }
+        .inquiry-summary-label {
+            color: #64748b;
+            flex-shrink: 0;
+        }
+        .inquiry-summary-val {
+            color: #0f172a;
+            font-weight: 600;
+            text-align: right;
+            word-break: break-all;
+        }
+        .inquiry-urgent-note {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+        .inquiry-urgent-note strong {
+            color: #073b66;
+        }
+        .inquiry-modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .inquiry-btn-primary,
+        .inquiry-btn-secondary {
+            flex: 1;
+            height: 44px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: opacity 0.15s ease, background 0.15s ease;
+        }
+        .inquiry-btn-primary {
+            border: none;
+            background: #073b66;
+            color: #ffffff;
+        }
+        .inquiry-btn-primary:hover {
+            opacity: 0.92;
+        }
+        .inquiry-btn-secondary {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+        }
+        .inquiry-btn-secondary:hover {
+            background: #f1f5f9;
         }
     </style>
 </head>
@@ -184,6 +319,34 @@
 </div>
 <button class="btn btn-primary" id="contact-submit-btn" style="width: 100%; border: none;" type="submit">送出詢問</button>
 <div id="contact-form-status" style="margin-top: 12px; font-size: 0.92rem; line-height: 1.5; display: none; padding: 10px 14px; border-radius: 8px;"></div>
+<div class="inquiry-overlay" id="inquiry-success-modal" role="status" aria-live="polite">
+    <div class="inquiry-modal-card">
+        <div class="inquiry-check-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="inquiry-modal-title" id="inquiry-modal-title">已收到您的詢問</h3>
+        <p class="inquiry-modal-desc">感謝您聯繫陽昇電熱有限公司，我們已將您的需求轉交專人處理，將於一個工作日內與您聯繫。</p>
+        <div class="inquiry-summary">
+            <div class="inquiry-summary-row">
+                <span class="inquiry-summary-label">姓名 / 公司</span>
+                <span class="inquiry-summary-val" id="iq-sum-name">--</span>
+            </div>
+            <div class="inquiry-summary-row">
+                <span class="inquiry-summary-label">聯絡電話</span>
+                <span class="inquiry-summary-val" id="iq-sum-phone">--</span>
+            </div>
+            <div class="inquiry-summary-row" id="iq-sum-email-row">
+                <span class="inquiry-summary-label">電子郵件</span>
+                <span class="inquiry-summary-val" id="iq-sum-email">--</span>
+            </div>
+        </div>
+        <div class="inquiry-urgent-note">如有急件需求，歡迎直接致電 <strong>03-3624-888</strong></div>
+        <div class="inquiry-modal-actions">
+            <a class="inquiry-btn-secondary" href="products.html">瀏覽產品</a>
+            <button type="button" class="inquiry-btn-primary" id="inquiry-modal-close">再次詢問</button>
+        </div>
+    </div>
+</div>
 </form>
 </div>
 </div>
@@ -230,6 +393,33 @@ document.addEventListener('DOMContentLoaded', function() {
     var fallbackEmail = cfg.fallbackEmail || 'sunrise7797@yahoo.com.tw';
     var submitBtn = document.getElementById('contact-submit-btn') || form.querySelector('button[type="submit"]');
     var statusBox = document.getElementById('contact-form-status');
+    var modal = document.getElementById('inquiry-success-modal');
+    var modalClose = document.getElementById('inquiry-modal-close');
+    var sumName = document.getElementById('iq-sum-name');
+    var sumPhone = document.getElementById('iq-sum-phone');
+    var sumEmail = document.getElementById('iq-sum-email');
+    var sumEmailRow = document.getElementById('iq-sum-email-row');
+
+    var closeModal = function() {
+        if (modal) modal.classList.remove('open');
+    };
+    var openSuccessModal = function(info) {
+        if (!modal) return;
+        if (sumName) sumName.textContent = info.name || '--';
+        if (sumPhone) sumPhone.textContent = info.phone || '--';
+        if (sumEmail) sumEmail.textContent = info.email || '--';
+        if (sumEmailRow) sumEmailRow.style.display = info.email ? 'flex' : 'none';
+        modal.classList.add('open');
+    };
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modal) {
+        modal.addEventListener('click', function(ev) {
+            if (ev.target === modal) closeModal();
+        });
+    }
+    document.addEventListener('keydown', function(ev) {
+        if (ev.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
+    });
 
     var loadState = function() {
         try {
@@ -310,7 +500,8 @@ document.addEventListener('DOMContentLoaded', function() {
             saveState(current);
 
             if (msgEl) msgEl.value = '';
-            showStatus('ok', '✅ 已成功送出詢問表單！我們已將您的需求送達，專人將於收到後盡快與您聯繫。');
+            if (statusBox) statusBox.style.display = 'none';
+            openSuccessModal({ name: name, phone: phone, email: email });
         } catch (err) {
             var subject = encodeURIComponent('陽昇電熱官網詢問 - ' + name);
             var body = encodeURIComponent('姓名/公司：' + name + '\n聯絡電話：' + phone + '\n電子郵件：' + email + '\n\n詢問內容：\n' + msg);
