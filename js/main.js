@@ -7,7 +7,7 @@ window.SUNRISE_LINE_CONFIG = Object.assign({
   fallbackEmail: 'sunrise7797@yahoo.com.tw'
 }, window.SUNRISE_LINE_CONFIG || {});
 
-// iPhone / iOS Safari 實際可視高度同步（避開底部網址列與 LINE 內建瀏覽器工具列遮住固定頁尾）
+// iPhone / iOS Safari 固定導覽列與頁尾高度同步（確保中間捲動區上下精準對齊，絕不遮擋）
 (function syncMobileViewportHeight() {
   const apply = () => {
     const vv = window.visualViewport;
@@ -17,16 +17,30 @@ window.SUNRISE_LINE_CONFIG = Object.assign({
       const offsetBottom = vv ? Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)) : 0;
       document.documentElement.style.setProperty('--kb-offset', `${Math.round(offsetBottom)}px`);
     }
+    const nav = document.querySelector('.navbar');
+    const foot = document.querySelector('.footer');
+    if (nav) {
+      const nh = Math.ceil(nav.getBoundingClientRect().height);
+      if (nh > 0) document.documentElement.style.setProperty('--nav-h', `${nh}px`);
+    }
+    if (foot) {
+      const fh = Math.ceil(foot.getBoundingClientRect().height);
+      if (fh > 0) document.documentElement.style.setProperty('--foot-h', `${fh}px`);
+    }
   };
   apply();
   window.addEventListener('resize', apply, { passive: true });
   window.addEventListener('orientationchange', () => setTimeout(apply, 150), { passive: true });
   window.addEventListener('pageshow', apply, { passive: true });
+  window.addEventListener('load', apply, { passive: true });
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', apply, { passive: true });
     window.visualViewport.addEventListener('scroll', apply, { passive: true });
   }
-  document.addEventListener('DOMContentLoaded', apply);
+  document.addEventListener('DOMContentLoaded', () => {
+    apply();
+    setTimeout(apply, 120);
+  });
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
