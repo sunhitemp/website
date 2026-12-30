@@ -202,7 +202,33 @@ document.addEventListener('DOMContentLoaded', () => {
               <button type="button" class="line-edit-profile-btn" id="line-edit-profile-btn">修改資料</button>
             </div>
             <div class="line-chat-messages" id="line-chat-messages"></div>
+            <div class="line-attach-sheet" id="line-attach-sheet" hidden role="menu" aria-label="選擇媒體來源">
+              <div class="line-attach-sheet-backdrop" id="line-attach-backdrop"></div>
+              <div class="line-attach-sheet-panel">
+                <button type="button" class="line-attach-opt" id="line-opt-camera">
+                  <span class="line-attach-opt-icon">📷</span>
+                  <span>拍照上傳</span>
+                </button>
+                <button type="button" class="line-attach-opt" id="line-opt-video">
+                  <span class="line-attach-opt-icon">🎥</span>
+                  <span>錄影上傳</span>
+                </button>
+                <button type="button" class="line-attach-opt" id="line-opt-album">
+                  <span class="line-attach-opt-icon">🖼️</span>
+                  <span>從相簿選擇相片 / 影片</span>
+                </button>
+                <button type="button" class="line-attach-opt is-cancel" id="line-opt-cancel">取消</button>
+              </div>
+            </div>
             <form class="line-chat-composer" id="line-chat-composer">
+              <input type="file" id="line-chat-file-album" accept="image/*,video/*" hidden />
+              <input type="file" id="line-chat-file-camera" accept="image/*" capture="environment" hidden />
+              <input type="file" id="line-chat-file-video" accept="video/*" capture="environment" hidden />
+              <button type="button" class="line-chat-attach-btn" id="line-chat-attach-btn" aria-label="上傳相片、影片或拍照錄影" title="上傳相片或影片">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
               <input type="text" class="line-chat-input" id="line-chat-input" placeholder="輸入訊息…" autocomplete="off" />
               <button type="submit" class="line-chat-send-btn" id="line-chat-send-btn">傳送</button>
             </form>
@@ -255,6 +281,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatComposer = document.getElementById('line-chat-composer');
     const chatInput = document.getElementById('line-chat-input');
     const chatSendBtn = document.getElementById('line-chat-send-btn');
+    const attachBtn = document.getElementById('line-chat-attach-btn');
+    const attachSheet = document.getElementById('line-attach-sheet');
+    const attachBackdrop = document.getElementById('line-attach-backdrop');
+    const optCamera = document.getElementById('line-opt-camera');
+    const optVideo = document.getElementById('line-opt-video');
+    const optAlbum = document.getElementById('line-opt-album');
+    const optCancel = document.getElementById('line-opt-cancel');
+    const fileAlbum = document.getElementById('line-chat-file-album');
+    const fileCamera = document.getElementById('line-chat-file-camera');
+    const fileVideo = document.getElementById('line-chat-file-video');
 
     const seenMsgIds = new Set();
     let ws = null;
@@ -354,7 +390,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const bubble = document.createElement('div');
       bubble.className = 'line-msg-bubble';
-      bubble.textContent = m.content || '';
+      if (m.videoUrl) {
+        const fullVidUrl = /^https?:|^data:/i.test(m.videoUrl)
+          ? m.videoUrl
+          : `${apiBase}${m.videoUrl.startsWith('/') ? '' : '/'}${m.videoUrl}`;
+        bubble.classList.add('has-image');
+        const vid = document.createElement('video');
+        vid.className = 'line-msg-video';
+        vid.src = fullVidUrl;
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.preload = 'metadata';
+        bubble.appendChild(vid);
+        if (m.content && m.content !== '[影片]') {
+          const cap = document.createElement('div');
+          cap.className = 'line-msg-caption';
+          cap.textContent = m.content;
+          bubble.appendChild(cap);
+        }
+      } else if (m.imageUrl) {
+        const fullImgUrl = /^https?:|^data:/i.test(m.imageUrl)
+          ? m.imageUrl
+          : `${apiBase}${m.imageUrl.startsWith('/') ? '' : '/'}${m.imageUrl}`;
+        bubble.classList.add('has-image');
+        const img = document.createElement('img');
+        img.className = 'line-msg-img';
+        img.src = fullImgUrl;
+        img.alt = m.content || '相片';
+        img.loading = 'lazy';
+        img.addEventListener('click', () => window.open(fullImgUrl, '_blank', 'noopener'));
+        bubble.appendChild(img);
+        if (m.content && m.content !== '[圖片]') {
+          const cap = document.createElement('div');
+          cap.className = 'line-msg-caption';
+          cap.textContent = m.content;
+          bubble.appendChild(cap);
+        }
+      } else {
+        bubble.textContent = m.content || '';
+      }
       row.appendChild(bubble);
 
       if (role !== 'system' && m.timeText) {
@@ -657,6 +731,160 @@ document.addEventListener('DOMContentLoaded', () => {
       chatInput.value = '';
       await sendChatMessage(text);
     });
+
+    // Attach photo / camera menu (+ button on left of message input)
+    const closeAttachSheet = () => {
+      if (attachSheet) attachSheet.hidden = true;
+    };
+    const isMobileLike = () => {
+      return window.innerWidth <= 768 || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    };
+    if (attachBtn) {
+      attachBtn.addEventListener('click', () => {
+        if (isMobileLike() && attachSheet) {
+          attachSheet.hidden = !attachSheet.hidden;
+        } else if (fileAlbum) {
+          fileAlbum.value = '';
+          fileAlbum.click();
+        }
+      });
+    }
+    if (attachBackdrop) attachBackdrop.addEventListener('click', closeAttachSheet);
+    if (optCancel) optCancel.addEventListener('click', closeAttachSheet);
+    if (optCamera && fileCamera) {
+      optCamera.addEventListener('click', () => {
+        closeAttachSheet();
+        fileCamera.value = '';
+        fileCamera.click();
+      });
+    }
+    if (optVideo && fileVideo) {
+      optVideo.addEventListener('click', () => {
+        closeAttachSheet();
+        fileVideo.value = '';
+        fileVideo.click();
+      });
+    }
+    if (optAlbum && fileAlbum) {
+      optAlbum.addEventListener('click', () => {
+        closeAttachSheet();
+        fileAlbum.value = '';
+        fileAlbum.click();
+      });
+    }
+
+    const compressImageFile = (file, maxDim = 1280, quality = 0.82) => {
+      return new Promise((resolve) => {
+        if (!file || !file.type.startsWith('image/') || file.size <= 350 * 1024) {
+          resolve(file);
+          return;
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) return resolve(file);
+              const outName = (file.name || 'photo.jpg').replace(/\.[^.]+$/, '') + '.jpg';
+              resolve(new File([blob], outName, { type: 'image/jpeg' }));
+            },
+            'image/jpeg',
+            quality
+          );
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(file);
+        };
+        img.src = url;
+      });
+    };
+
+    const handleImageSelected = async (rawFile) => {
+      if (!rawFile || !state.visitorId) return;
+      const isImg = rawFile.type.startsWith('image/');
+      const isVid = rawFile.type.startsWith('video/') || /\.(mp4|mov|webm|m4v|3gp)$/i.test(rawFile.name || '');
+      if (!isImg && !isVid) {
+        appendMessage({ id: Date.now(), role: 'system', content: '請選擇圖片（JPG / PNG / WebP）或影片（MP4 / MOV / WebM）。' });
+        return;
+      }
+      if (isVid && rawFile.size > 30 * 1024 * 1024) {
+        appendMessage({ id: Date.now(), role: 'system', content: '影片檔案不可超過 30MB，請縮短錄影時間後再上傳。' });
+        return;
+      }
+      if (attachBtn) attachBtn.disabled = true;
+      try {
+        const file = isImg ? await compressImageFile(rawFile) : rawFile;
+        const fd = new FormData();
+        fd.append('visitorId', state.visitorId);
+        fd.append('file', file, file.name || (isVid ? 'video.mp4' : 'photo.jpg'));
+        fd.append('page', window.location.href);
+        const res = await fetch(`${apiBase}/api/chat/upload`, { method: 'POST', body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          if (data.message) appendMessage(data.message);
+          else if (data.videoUrl) {
+            appendMessage({ id: Date.now(), role: 'customer', videoUrl: data.videoUrl, content: '[影片]' });
+          } else if (data.imageUrl || data.url) {
+            appendMessage({ id: Date.now(), role: 'customer', imageUrl: data.imageUrl || data.url, content: '[圖片]' });
+          }
+          if (data.visitor) handleIncomingVisitor(data.visitor);
+        } else if (res.status === 404 || res.status === 405 || res.status === 501) {
+          appendMessage({
+            id: Date.now(),
+            role: 'system',
+            content: '目前客服伺服器尚未開啟檔案上傳（/api/chat/upload），您可先傳送文字描述或改寄 Email。'
+          });
+        } else {
+          appendMessage({
+            id: Date.now(),
+            role: 'system',
+            content: data.error || '檔案上傳失敗，請稍後再試。'
+          });
+        }
+      } catch (e) {
+        appendMessage({
+          id: Date.now(),
+          role: 'system',
+          content: '檔案上傳失敗，請確認網路連線或稍後再試。'
+        });
+      } finally {
+        if (attachBtn) attachBtn.disabled = false;
+      }
+    };
+
+    if (fileAlbum) {
+      fileAlbum.addEventListener('change', () => {
+        if (fileAlbum.files && fileAlbum.files[0]) handleImageSelected(fileAlbum.files[0]);
+      });
+    }
+    if (fileCamera) {
+      fileCamera.addEventListener('change', () => {
+        if (fileCamera.files && fileCamera.files[0]) handleImageSelected(fileCamera.files[0]);
+      });
+    }
+    if (fileVideo) {
+      fileVideo.addEventListener('change', () => {
+        if (fileVideo.files && fileVideo.files[0]) handleImageSelected(fileVideo.files[0]);
+      });
+    }
 
     // Auto-reconnect on network recovery or tab focus
     window.addEventListener('online', () => {
