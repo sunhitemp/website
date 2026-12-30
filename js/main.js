@@ -21,15 +21,26 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleScroll);
   handleScroll();
 
-  // 2. Mobile Menu Toggle
+  // 2. Mobile Menu Toggle (auto-close on link click or outside tap)
   const mobileBtn = document.querySelector('.mobile-menu-btn');
   const navLinks = document.querySelector('.nav-links');
   if (mobileBtn && navLinks) {
-    mobileBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      const isExpanded = navLinks.classList.contains('active');
-      mobileBtn.setAttribute('aria-expanded', isExpanded);
-      mobileBtn.innerHTML = isExpanded ? '✕' : '☰';
+    const setMenuOpen = (open) => {
+      navLinks.classList.toggle('active', open);
+      mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mobileBtn.innerHTML = open ? '✕' : '☰';
+    };
+    mobileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(!navLinks.classList.contains('active'));
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !mobileBtn.contains(e.target)) {
+        setMenuOpen(false);
+      }
     });
   }
 
