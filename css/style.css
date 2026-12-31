@@ -1092,6 +1092,36 @@ body {
   margin-top: 2px;
   line-height: 1.2;
 }
+.line-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.line-open-app-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #00C300;
+  color: #FFFFFF !important;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.line-open-app-btn:active {
+  opacity: 0.85;
+}
+@media (max-width: 768px) {
+  .line-open-app-btn {
+    display: inline-flex;
+  }
+}
 .line-popup-close {
   width: 28px;
   height: 28px;

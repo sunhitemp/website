@@ -154,11 +154,14 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="line-header-status" id="line-header-status">我們會盡快由專人為您回覆</div>
             </div>
           </div>
-          <button type="button" class="line-popup-close" id="line-popup-close" aria-label="最小化聊天">
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <path d="M3 3l10 10M13 3L3 13" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </button>
+          <div class="line-header-actions">
+            <a class="line-open-app-btn" href="https://line.me/ti/p/7KKWaK8lrS" target="_blank" rel="noopener" aria-label="開啟 LINE APP">開啟APP</a>
+            <button type="button" class="line-popup-close" id="line-popup-close" aria-label="最小化聊天">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M3 3l10 10M13 3L3 13" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
         </div>
         <div class="line-popup-body" id="line-popup-body">
           <div id="line-form-view">
